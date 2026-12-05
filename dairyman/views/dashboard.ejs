@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="auth-wrapper">
+        <div class="auth-card" style="text-align: center;">
+            <h2>Welcome, <%= user.fullName %>!</h2>
+            <p class="subtitle" style="margin-top: 0.5rem;">
+                Authenticated as <strong><%= user.email %></strong> (User ID: #<%= user.id %>)
+            </p>
+
+            <div class="alert success">
+                Active JWT Session Established
+            </div>
+
+            <a href="/" class="btn-submit" style="display: inline-block; text-decoration: none; margin-top: 1rem;">Sign Out</a>
+        </div>
+    </div>
+</body>
+</html>
