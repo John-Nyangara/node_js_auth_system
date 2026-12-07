@@ -3,69 +3,86 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Authentication Portal</title>
+    <meta name="theme-color" content="#70231d">
+    <title><%= activeTab === 'register' ? 'Create your account' : 'Sign in' %> | WebSmith</title>
     <link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
-    <div class="auth-wrapper">
-        <div class="auth-card">
-            <!-- Navigation Tabs -->
-            <div class="tabs">
-                <button id="loginTab" class="tab <%= activeTab === 'login' ? 'active' : '' %>" onclick="switchTab('login')">Sign In</button>
-                <button id="registerTab" class="tab <%= activeTab === 'register' ? 'active' : '' %>" onclick="switchTab('register')">Create Account</button>
+<body class="auth-page">
+    <main class="auth-stage auth-stage--<%= activeTab %>">
+        <div class="side-label side-label--signup" aria-hidden="true">Sign Up</div>
+
+        <section class="auth-layout auth-layout--<%= activeTab %>" aria-label="Account access">
+            <div class="auth-visual" aria-hidden="true">
+                <video class="auth-video" autoplay muted loop playsinline preload="metadata" tabindex="-1">
+                    <source src="/videos/animated-coder.mp4" type="video/mp4">
+                </video>
             </div>
 
-            <!-- Dynamic Server Alerts -->
-            <% if (error) { %>
-                <div class="alert error"><%= error %></div>
-            <% } %>
+            <div class="auth-panel">
+                <a class="brand-mark" href="/" aria-label="WebSmith home">Web<span>Smith</span></a>
 
-            <% if (success) { %>
-                <div class="alert success"><%= success %></div>
-            <% } %>
+                <% if (error) { %>
+                    <div class="alert error" role="alert"><%= error %></div>
+                <% } %>
 
-            <!-- Login Form -->
-            <form id="loginForm" action="/login" method="POST" class="auth-form <%= activeTab === 'login' ? '' : 'hidden' %>">
-                <h2>Welcome Back</h2>
-                <p class="subtitle">Enter your credentials to access your account</p>
+                <% if (success) { %>
+                    <div class="alert success" role="status"><%= success %></div>
+                <% } %>
 
-                <div class="input-group">
-                    <label for="loginEmail">Email Address</label>
-                    <input type="email" id="loginEmail" name="email" placeholder="name@example.com" required>
-                </div>
+                <form id="loginForm" action="/login" method="POST" class="auth-form <%= activeTab === 'login' ? '' : 'hidden' %>">
+                    <h1>Login to your account</h1>
+                    <p class="subtitle">Welcome back! Sign in with your email.</p>
 
-                <div class="input-group">
-                    <label for="loginPassword">Password</label>
-                    <input type="password" id="loginPassword" name="password" placeholder="••••••••" required>
-                </div>
+                    <div class="input-group">
+                        <label class="sr-only" for="loginEmail">Email address</label>
+                        <input type="email" id="loginEmail" name="email" placeholder="Email address" autocomplete="email" required>
+                    </div>
 
-                <button type="submit" class="btn-submit">Sign In</button>
-            </form>
+                    <div class="input-group">
+                        <label class="sr-only" for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" name="password" placeholder="Password" autocomplete="current-password" required>
+                    </div>
 
-            <!-- Registration Form -->
-            <form id="registerForm" action="/register" method="POST" class="auth-form <%= activeTab === 'register' ? '' : 'hidden' %>">
-                <h2>Create an Account</h2>
-                <p class="subtitle">Fill in your details to get started</p>
+                    <button type="submit" class="btn-submit">Login</button>
+                </form>
 
-                <div class="input-group">
-                    <label for="regName">Full Name</label>
-                    <input type="text" id="regName" name="fullName" placeholder="John Doe" required>
-                </div>
+                <form id="registerForm" action="/register" method="POST" class="auth-form <%= activeTab === 'register' ? '' : 'hidden' %>">
+                    <h1>Sign up your account</h1>
+                    <p class="subtitle">Welcome! Create your WebSmith account.</p>
 
-                <div class="input-group">
-                    <label for="regEmail">Email Address</label>
-                    <input type="email" id="regEmail" name="email" placeholder="name@example.com" required>
-                </div>
+                    <div class="input-group">
+                        <label class="sr-only" for="regName">Full name</label>
+                        <input type="text" id="regName" name="fullName" placeholder="Full name" autocomplete="name" required>
+                    </div>
 
-                <div class="input-group">
-                    <label for="regPassword">Password</label>
-                    <input type="password" id="regPassword" name="password" placeholder="Minimum 6 characters" minlength="6" required>
-                </div>
+                    <div class="input-group">
+                        <label class="sr-only" for="regEmail">Email address</label>
+                        <input type="email" id="regEmail" name="email" placeholder="Email address" autocomplete="email" required>
+                    </div>
 
-                <button type="submit" class="btn-submit">Register</button>
-            </form>
-        </div>
-    </div>
+                    <div class="input-group">
+                        <label class="sr-only" for="regPassword">Password</label>
+                        <input type="password" id="regPassword" name="password" placeholder="Password (at least 6 characters)" autocomplete="new-password" minlength="6" required>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Create account</button>
+                </form>
+
+                <div class="form-divider" aria-hidden="true"><span>Secure account access</span></div>
+
+                <p class="auth-switch auth-switch--login <%= activeTab === 'login' ? '' : 'hidden' %>">
+                    Don't have an account?
+                    <button type="button" onclick="switchTab('register')">Create an account</button>
+                </p>
+                <p class="auth-switch auth-switch--register <%= activeTab === 'register' ? '' : 'hidden' %>">
+                    Already have an account?
+                    <button type="button" onclick="switchTab('login')">Login</button>
+                </p>
+            </div>
+        </section>
+
+        <div class="side-label side-label--login" aria-hidden="true">Login</div>
+    </main>
 
     <script src="/js/main.js"></script>
 </body>
